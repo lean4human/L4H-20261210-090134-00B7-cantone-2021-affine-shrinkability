@@ -24,6 +24,30 @@
           "value": "该刻画直接利用给定点之间的极小凸依赖来检验候选纤维，省去对可能分解的枚举。"
         }
       },
+      "review": {
+        "boundary_cases": "The size inequalities exclude the empty set, singletons and the whole ground set. Empty support intersections do not trigger the exterior test, and substitution by the original point recovers the original support.",
+        "correspondence": {
+          "conclusion": "The target gives a biconditional between being a nontrivial resolution fiber and satisfying the strict size range and both universal support tests.",
+          "correspondence": "The three resolution conditions use projected finsets and closed-superset intersection. The root cases use Finset inclusion, intersection, removal and insertion in the real hull.",
+          "definitions": "Definitions 2.1, 2.2, 2.8, 3.1 and 3.7 and Example 2.6 determine the closed-set axioms, real hull closure, non-extreme labels and nontrivial fibers.",
+          "hypotheses": "The finite affine ground set is nonempty, S lies in Z, and a minimal support for r is contained in Z excluding r and generates r with no proper generating subset.",
+          "reviewer": "site-review-RnvRlUB-dJ3vHwO9n-xfoP9BLH4HA8cf-TrQPrKvbRE",
+          "scope": "The conclusion concerns Problem 4.7 alone. Problem 4.8 asks about primitivity of the whole geometry, and Section 6 item 7(i) adds background points to the hull.",
+          "source_statement": "Section 4.1, Problem 4.7 on page 20 asks when a subset of an affine convex geometry is shrinkable. The authors explicitly leave the geometric problem open on page 23."
+        },
+        "dependencies": "The frozen Lean input imports Mathlib for real modules, convex hull and finite sets. The source paper provides the resolution framework and the cited dossier supplies the specific geometric characterization.",
+        "domains": "Any finite point configuration in a real affine space can be translated into a real vector space and identified within its finite-dimensional affine span. The Lean base and fibers range over arbitrary finite convex geometries.",
+        "evidence": {
+          "audit_sha256": "686a1e0689c29b7853e64a90ea02344d75784e61c194696ae3f4783e1038fa87",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dd0fd6079a8aeea04742cb3407102b746fad3472b269405ae34e7a00f655d218"
+        },
+        "nonvacuity": "A finite collinear triple has a genuine minimal support for its midpoint. Suitable two-point subsets separately exhibit failure of the internal and external tests, and three affinely independent points admit a two-point fiber over a discrete base.",
+        "preparer": "site-publication-4f893cdaa07e70228a79ea2b15024a1094897af4",
+        "reviewer": "site-review-RnvRlUB-dJ3vHwO9n-xfoP9BLH4HA8cf-TrQPrKvbRE",
+        "source_sha256": "0469deabfff4273e36cbedbc96848fbc55e08d2320788920b06d6b192a37b563",
+        "target_digest": "5a875aa5f20a323fe7c922737f8cbd3ed4da0a70f1afdf209b60321b0f50d54b"
+      },
       "source": {
         "authors": [
           "Domenico Cantone",
@@ -37,7 +61,7 @@
         "revision": "4f893cdaa07e70228a79ea2b15024a1094897af4",
         "sha256": "0469deabfff4273e36cbedbc96848fbc55e08d2320788920b06d6b192a37b563"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5a875aa5f20a323fe7c922737f8cbd3ed4da0a70f1afdf209b60321b0f50d54b"
     }
   }
