@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain includes singleton and two-point ground sets. Their cardinalities leave no eligible nontrivial proper fiber.",
+      "clause": "affine-domain",
+      "conclusion": "The entire equivalence is asserted for each eligible configuration and each candidate subset within that configuration.",
+      "definitions": "A finite set of distinct affine points is represented by a Finset after choosing an origin. DecidableEq enables finite-set operations.",
+      "dependencies": "Example 2.6 supplies the finite affine domain. Translation by an origin preserves convex hulls, and the affine span of finitely many points has finite dimension.",
+      "hypotheses": "Z.Nonempty enforces the nonempty ground set and S ⊆ Z restricts the second finite set to subsets of that ground set.",
+      "nonvacuity": "The real line with ground set of points 0, 1 and 2 has proper two-point subsets and a minimal convex support for the middle point.",
+      "quantifiers": "The target quantifies over the ambient real module and every pair of finite sets Z and S satisfying the two domain hypotheses.",
+      "scope_and_credit": "The four paper authors ask Problem 4.7 for affinely embedded geometries up to isomorphism. The same point-set domain is used in the dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set is closed because its real hull is empty. The whole ground set is closed because intersecting its hull with Z returns Z.",
+      "clause": "ground-closure",
+      "conclusion": "The left side of the inner biconditional is exactly the affine closed-set test. Agreement on every A says the resolution gives the original geometry.",
+      "definitions": "For A contained in Z, extensivity of the real convex hull gives A ⊆ Z ∩ conv(A). The Lean implication gives the reverse inclusion.",
+      "dependencies": "Definition 2.2 identifies a geometry with its closure operation, and Example 2.6 intersects the ordinary real hull with the finite ground set.",
+      "hypotheses": "The closed-family comparison ranges over A ⊆ Z. Taking the hull in the ambient real module supplies the ambient operation in Example 2.6.",
+      "nonvacuity": "In the ground set of points 0, 1 and 2 on the real line, the subset containing just 0 and 2 is not closed because its hull contains 1.",
+      "quantifiers": "Every finite subset A of Z is tested. The universal implication tests membership for every ground point z in the real convex hull of A.",
+      "scope_and_credit": "The affine closure is inherited from the source paper. Equality of the two closed families is the frozen interpretation of a resolution producing the geometry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size test excludes empty and singleton S. Nonempty fibers over at least two labels rule out S = Z even though that strict bound is not repeated on this side.",
+      "clause": "shrinkable-fiber",
+      "conclusion": "The existential witnesses certify shrinkability as in Definition 3.7, with a finite base represented by Fin n and S occurring as a full fiber.",
+      "definitions": "A fiber is the filtered subset of Z at a given label. A nontrivial resolution has at least two base labels and at least one nonsingleton fiber, supplied by S.",
+      "dependencies": "Definitions 2.1, 3.1 and 3.7 and the paper’s nontriviality requirement give this predicate. The actual agreement of closed families is checked separately.",
+      "hypotheses": "The outer target already assumes S ⊆ Z. The shrinkability witnesses further require n > 1 and S.card > 1 and agree with the original closed family.",
+      "nonvacuity": "A ground set of three affinely independent points has discrete affine closure and can be partitioned into a two-point fiber and a singleton over a discrete base.",
+      "quantifiers": "The base size, projection and two families of convex geometries are existential. Every base index has a nonempty fiber and some index has fiber exactly S.",
+      "scope_and_credit": "The paper supplies the definition for arbitrary base and fiber convex geometries. A finite set of labels can be replaced by a disjoint labelled copy as required in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a singleton fiber the empty and full sets are both closed. For any finite ground set the full set follows by successive extensions from the empty closed set.",
+      "clause": "base-and-fiber-geometries",
+      "conclusion": "The base and all fibers carry the paper’s kind of convex geometry, and the nonempty preimage clause makes the projection surjective on Z.",
+      "definitions": "Definition 2.1 requires the empty set, intersection stability and one-element extension. Restriction to subsets of the ground set is explicit in Lean.",
+      "dependencies": "Definition 2.1 gives the closed-set axioms. Definition 3.1 partitions Z into nonempty fibers over the base, and taking the projection on Z recovers the partition.",
+      "hypotheses": "The base ground set is Finset.univ of Fin n with n greater than one. Each fiber ground set is nonempty by the corresponding conjunct of affineShrinkable.",
+      "nonvacuity": "The family of all subsets of any nonempty finite ground set satisfies all four Lean conjuncts, including extension from a proper subset.",
+      "quantifiers": "The axioms hold for every closed set or pair of closed sets, and each proper closed set has an extension by some element of its ground set.",
+      "scope_and_credit": "The geometry axioms are those of the source authors. Lean uses a total map on E whose restriction to the nonempty Z determines every fiber and projection in the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the projection is empty, the two fiber clauses are vacuous and the base empty set is closed. An extreme occupied label is still subject to fiber coherence.",
+      "clause": "resolution-closed-sets",
+      "conclusion": "The three Lean conjuncts impose base coherence, coherence of the part in each occupied fiber and full inclusion over each non-extreme projected point, respectively.",
+      "definitions": "Finset.image is the set projection. A projected point is non-extreme exactly when it lies in the base closure after its removal, using the intersection of closed supersets.",
+      "dependencies": "Definitions 2.2 and 2.8 identify the non-extreme points of a subset, and Definition 3.1 gives the three resolution conditions R1 through R3.",
+      "hypotheses": "A is contained in Z and the base plus each fiber has the declared convex geometry. The full-fiber implication is conditioned on b belonging to the projection.",
+      "nonvacuity": "In a base on three collinear points with all three projected, the midpoint lies in the closure of the other two, so its occupied fiber must be included in full.",
+      "quantifiers": "All occupied labels b are tested for fiber coherence and for the full-fiber implication. Base closures quantify over all closed base supersets of the erased projection.",
+      "scope_and_credit": "These are the source paper’s resolution requirements with base elements represented by labels and fiber subsets represented by finite intersections.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If S is empty, a singleton or all of Z, the right-hand side is false and Definition 3.7 rules out the left-hand side as well.",
+      "clause": "equivalence-and-size",
+      "conclusion": "Shrinkability implies the strict size range and both tests. Conversely the strict size range and both tests imply shrinkability.",
+      "definitions": "The two strict cardinality inequalities express a nonsingleton proper subset. On the left, shrinkable is defined by existence of the complete resolution witnesses.",
+      "dependencies": "Definition 3.7 gives the necessary size range. Theorem 3.11 supplies the abstract characterization and the dossier states its full minimal-support form.",
+      "hypotheses": "Only nonemptiness of Z and containment of S in Z precede the equivalence. The size restriction belongs to the claimed right-hand criterion.",
+      "nonvacuity": "A ground set of size three admits a proper two-point candidate. Its shrinkability depends on its actual convex closure and the support tests.",
+      "quantifiers": "For every eligible Z and every S contained in Z, both directions of the equivalence must hold, with both support tests universally quantified on the right.",
+      "scope_and_credit": "Problem 4.7 asks for a characterization. The source authors supply the abstract criterion and TrureTuring supplies the particular frozen geometric equivalence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty support generates no root, and a singleton support would generate only its own point, which the exclusion of r forbids.",
+      "clause": "minimal-support",
+      "conclusion": "The predicate selects precisely the minimal convex supports from the displayed conditions, including supports of smaller dimension than the affine span.",
+      "definitions": "The support is inclusion-minimal if it generates r by the ordinary real convex hull and no proper subset of it generates r.",
+      "dependencies": "Example 2.6 identifies the closure used in the source. The TrureTuring characterization gives the rooted simplex convention and quantifies over all support sizes.",
+      "hypotheses": "The root belongs to Z and is excluded from the support, which itself is contained in Z. No dimension or support-size filter is imposed.",
+      "nonvacuity": "With 0, 1 and 2 in Z on the real line, C consisting of 0 and 2 is a valid support for r = 1 and neither singleton contains 1 in its hull.",
+      "quantifiers": "Both tests quantify over every root r and support C satisfying the shared predicate. Its final conjunction ranges over every proper finite subset D of C.",
+      "scope_and_credit": "The rooted support formulation is from the fixed dossier. The frozen target uses inclusion minimality directly, so no extra assumption of full dimension enters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A configuration with no internal roots having minimal supports satisfies this implication vacuously. The strict size range and external-root test still apply.",
+      "clause": "internal-root",
+      "conclusion": "All support points of an internal root must lie in the candidate fiber, without a choice of representative or maximum support size.",
+      "definitions": "An internal root is a root in the candidate subset. Inclusion refers to the whole original support C and uses the common minimal support predicate.",
+      "dependencies": "Theorem 3.11 supplies the abstract test T1. Proposition 4.9 gives its proper-face reformulation. The dossier states the corresponding minimal-support condition.",
+      "hypotheses": "This implication uses the minimal support condition and r ∈ S. Its application does not require a separate test of whether the support meets S.",
+      "nonvacuity": "For Z consisting of 0, 1 and 2 on the line and S consisting of 0 and 1, the support consisting of 0 and 2 for r = 1 witnesses failure.",
+      "quantifiers": "For each minimal support C of each ground point r, membership of r in S implies membership in S of every point of C.",
+      "scope_and_credit": "The source paper gives the abstract and proper-face tests. The particular support-wise expression in Lean is credited to the fixed TrureTuring dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the intersection is empty the implication has no obligation. If the intersection already has one point its identity fixes the only possible witness.",
+      "clause": "external-root-singleton",
+      "conclusion": "An external-root support meeting S contains exactly one element of S, and that same existential point binds the subsequent replacement tests.",
+      "definitions": "Finset nonemptiness interprets the antecedent C ∩ S ≠ ∅. Finset equality with {s} specifies exactly one intersecting point.",
+      "dependencies": "Theorem 3.11 gives T2. The TrureTuring dossier derives the singleton conclusion by applying its outside hull condition and using inclusion-minimality.",
+      "hypotheses": "The root is outside S and the support both meets S and is minimal for that root. Supports missing the fiber do not trigger this implication.",
+      "nonvacuity": "For Z consisting of 0, 1 and 2 on the line and S consisting of 0 and 2, the support of the outside point 1 intersects S in two points and fails the test.",
+      "quantifiers": "For each minimal pair with r outside S and C meeting S, an s exists and is uniquely determined by equality of the intersection with its singleton.",
+      "scope_and_credit": "This is the singleton part of the dossier’s geometric form of T2, which the source paper explicitly leaves for further work.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Substituting t = s restores C. The other choices remain required even if C has lower dimension than the ambient affine span.",
+      "clause": "external-root-replacement",
+      "conclusion": "The original root belongs to the hull after substitution by every point of S. The conclusion directly requires membership in the real hull after substitution.",
+      "definitions": "Finset.erase removes the unique fiber point s from C, and insert adds t. Coercion to Set E yields the support supplied to the real convex hull.",
+      "dependencies": "The source states T2 and asks for its geometric translation on page 22. The dossier extracts this replacement property from the outside-root hull implication.",
+      "hypotheses": "This requirement is under the external-root, nonempty intersection and minimal support premises, together with C ∩ S = {s}.",
+      "nonvacuity": "In the dossier’s planar example with S consisting of the points (−1,0) and (0,1), replacing (−1,0) in the supporting segment for (0,0) loses hull membership.",
+      "quantifiers": "The same s is fixed by the intersection equality before universal quantification over every t in S. Each chosen t must preserve the hull membership of r.",
+      "scope_and_credit": "The frozen endpoint follows the dossier’s hull test as stated. The alternative cone coordinates and the separate primitivity criterion are outside this target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dd0fd6079a8aeea04742cb3407102b746fad3472b269405ae34e7a00f655d218",
+  "repository": "lean4human/L4H-20261210-090134-00B7-cantone-2021-affine-shrinkability",
+  "reviewer_operation": "site-review-RnvRlUB-dJ3vHwO9n-xfoP9BLH4HA8cf-TrQPrKvbRE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem 4.7 asks for one geometric characterization of shrinkability. The frozen manuscript gives the full minimal-support criterion in the pinned TrureTuring dossier, retaining the source authors’ finite affine domain and nontrivial resolution definition. The clauses cover the entire closed-family agreement, the proper size range, all minimal supports, the inside-root test, the singleton intersection for outside roots and replacement by every point of S. The paper supplies the abstract tests and its proper-face result and leaves the full geometric question unsolved on page 23.",
+  "source_digest": "0469deabfff4273e36cbedbc96848fbc55e08d2320788920b06d6b192a37b563",
+  "target_id": "proposition"
+}

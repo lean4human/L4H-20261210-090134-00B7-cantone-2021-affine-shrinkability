@@ -1,0 +1,132 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $Z$ be a nonempty finite set of points in a real affine space",
+      "id": "affine-domain",
+      "lean_fragment": "∀ (E : Type u) [AddCommGroup E] [Module ℝ E] [DecidableEq E]\n    (Z S : Finset E), Z.Nonempty → S ⊆ Z →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\operatorname{cl}_Z(A)=Z\\cap\\operatorname{conv}(A)$ for $A\\subseteq Z$",
+      "id": "ground-closure",
+      "lean_fragment": "∀ A : Finset E, A ⊆ Z →\n          ((∀ z ∈ Z, z ∈ convexHull ℝ (A : Set E) → z ∈ A) ↔\n            affineShrinkResolutionClosed Z A project base fibres)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subset $S\\subseteq Z$ is *shrinkable* if $|S|\\ge 2$ and it is a fiber of a resolution giving this geometry whose base has at least two points.",
+      "id": "shrinkable-fiber",
+      "lean_fragment": "1 < S.card ∧\n    ∃ (n : ℕ) (project : E → Fin n) (base : Finset (Fin n) → Prop)\n      (fibres : Fin n → Finset E → Prop),\n      1 < n ∧\n        affineShrinkConvexGeometry Finset.univ base ∧\n        (∀ b, (affineShrinkFibre Z project b).Nonempty) ∧\n        (∀ b, affineShrinkConvexGeometry (affineShrinkFibre Z project b) (fibres b)) ∧\n        (∃ b, affineShrinkFibre Z project b = S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It consists of a surjection $\\pi:Z\\to B$ onto a finite base and convex geometries on $B$ and each fiber $Y_b=\\pi^{-1}(\\{b\\})$.",
+      "id": "base-and-fiber-geometries",
+      "lean_fragment": "closed ∅ ∧\n    (∀ A, closed A → A ⊆ ground) ∧\n    (∀ A B, closed A → closed B → closed (A ∩ B)) ∧\n    (∀ A, closed A → A ≠ ground →\n      ∃ x ∈ ground, x ∉ A ∧ closed (insert x A))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the resolution, a subset $A\\subseteq Z$ is closed exactly when $\\pi(A)$ is closed in the base, each $A\\cap Y_b$ for $b\\in\\pi(A)$ is closed in its fiber, and $Y_b\\subseteq A$ whenever $b\\in\\pi(A)$ belongs to the base closure of $\\pi(A)\\setminus\\{b\\}$.",
+      "id": "resolution-closed-sets",
+      "lean_fragment": "let projected := A.image project\n  base projected ∧\n    (∀ b ∈ projected, fibres b (A ∩ affineShrinkFibre Z project b)) ∧\n    (∀ b ∈ projected,\n      (∀ B, base B → projected.erase b ⊆ B → b ∈ B) →\n      affineShrinkFibre Z project b ⊆ A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $S$ is shrinkable if and only if $1<|S|<|Z|$",
+      "id": "equivalence-and-size",
+      "lean_fragment": "affineShrinkable Z S ↔\n      1 < S.card ∧ S.card < Z.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $r\\in Z$ and every inclusion-minimal $C\\subseteq Z\\setminus\\{r\\}$ with $r\\in\\operatorname{conv}(C)$",
+      "id": "minimal-support",
+      "lean_fragment": "root ∈ Z ∧ support ⊆ Z ∧ root ∉ support ∧\n    root ∈ convexHull ℝ (support : Set E) ∧\n    (∀ D : Finset E, D ⊆ support → D ≠ support → root ∉ convexHull ℝ (D : Set E))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $r\\in S$, then $C\\subseteq S$.",
+      "id": "internal-root",
+      "lean_fragment": "∀ r C, affineShrinkMinimalSupport Z r C → r ∈ S → C ⊆ S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $r\\notin S$ and $C\\cap S\\ne\\varnothing$, then $C\\cap S=\\{s\\}$ for some $s$",
+      "id": "external-root-singleton",
+      "lean_fragment": "∀ r C, affineShrinkMinimalSupport Z r C → r ∉ S → (C ∩ S).Nonempty →\n          ∃ s : E, C ∩ S = {s}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$r\\in\\operatorname{conv}\\bigl((C\\setminus\\{s\\})\\cup\\{t\\}\\bigr)$ for every $t\\in S$",
+      "id": "external-root-replacement",
+      "lean_fragment": "∃ s : E, C ∩ S = {s} ∧\n            ∀ t ∈ S, r ∈ convexHull ℝ ((insert t (C.erase s) : Finset E) : Set E)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4f893cdaa07e70228a79ea2b15024a1094897af4",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the full if-and-only-if criterion with all inclusion-minimal convex supports and checks the two geometric conditions for inside and outside roots.",
+      "credit": "Cantone, Doignon, Giarlotta and Watson posed Problem 4.7 in arXiv:2103.01581v1 and gave the abstract and proper-face ingredients. The fixed TrureTuring dossier gives the full minimal-support criterion.",
+      "motivation": "The paper asks for a geometric test that recognizes a shrinkable subset directly from its finite affine point configuration.",
+      "statement": "Let $Z$ be a nonempty finite set of points in a real affine space, with convex geometry given by $\\operatorname{cl}_Z(A)=Z\\cap\\operatorname{conv}(A)$ for $A\\subseteq Z$. A subset $S\\subseteq Z$ is *shrinkable* if $|S|\\ge 2$ and it is a fiber of a resolution giving this geometry whose base has at least two points.\n\nProve that $S$ is shrinkable if and only if $1<|S|<|Z|$ and the following two conditions hold for every $r\\in Z$ and every inclusion-minimal $C\\subseteq Z\\setminus\\{r\\}$ with $r\\in\\operatorname{conv}(C)$.\n\n1. If $r\\in S$, then $C\\subseteq S$.\n2. If $r\\notin S$ and $C\\cap S\\ne\\varnothing$, then $C\\cap S=\\{s\\}$ for some $s$, and $r\\in\\operatorname{conv}\\bigl((C\\setminus\\{s\\})\\cup\\{t\\}\\bigr)$ for every $t\\in S$.",
+      "title": "Cantone–Doignon–Giarlotta–Watson Problem 4.7 on shrinkable subsets of affine convex geometries"
+    },
+    "zh": {
+      "contribution": "该目标量化所有包含极小的凸包支撑，用内部根和外部根的两条几何判据给出可收缩性的充要条件。",
+      "credit": "Cantone、Doignon、Giarlotta 和 Watson 在 arXiv:2103.01581v1 提出问题 4.7，并给出抽象判据及真面解释。完整的极小凸支撑判据见固定的 TrureTuring 档案。",
+      "motivation": "论文希望直接依据有限仿射点集的几何关系，判定指定子集能否成为非平凡分解的纤维。",
+      "statement": "设 $Z$ 是实仿射空间中的非空有限点集，其凸几何的闭包为 $\\operatorname{cl}_Z(A)=Z\\cap\\operatorname{conv}(A)$，其中 $A\\subseteq Z$。若 $|S|\\ge 2$，且在一个给出该凸几何、基集至少有两个点的分解中，$S\\subseteq Z$ 是其中一个纤维，则称 $S$ 可收缩。\n\n证明 $S$ 可收缩当且仅当 $1<|S|<|Z|$，且对每个 $r\\in Z$ 及每个使 $r\\in\\operatorname{conv}(C)$ 成立的包含极小集 $C\\subseteq Z\\setminus\\{r\\}$，均有以下两条。\n\n1. 若 $r\\in S$，则 $C\\subseteq S$。\n2. 若 $r\\notin S$ 且 $C\\cap S\\ne\\varnothing$，则存在 $s$ 使 $C\\cap S=\\{s\\}$，并且对每个 $t\\in S$ 都有 $r\\in\\operatorname{conv}\\bigl((C\\setminus\\{s\\})\\cup\\{t\\}\\bigr)$。",
+      "title": "Cantone、Doignon、Giarlotta 和 Watson 第 4.7 题：仿射凸几何的可收缩子集"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-090134-00B7-cantone-2021-affine-shrinkability",
+  "review_scope": {
+    "boundary_cases": "The size inequalities exclude the empty set, singletons and the whole ground set. Empty support intersections do not trigger the exterior test, and substitution by the original point recovers the original support.",
+    "correspondence": {
+      "conclusion": "The target gives a biconditional between being a nontrivial resolution fiber and satisfying the strict size range and both universal support tests.",
+      "correspondence": "The three resolution conditions use projected finsets and closed-superset intersection. The root cases use Finset inclusion, intersection, removal and insertion in the real hull.",
+      "definitions": "Definitions 2.1, 2.2, 2.8, 3.1 and 3.7 and Example 2.6 determine the closed-set axioms, real hull closure, non-extreme labels and nontrivial fibers.",
+      "hypotheses": "The finite affine ground set is nonempty, S lies in Z, and a minimal support for r is contained in Z excluding r and generates r with no proper generating subset.",
+      "reviewer": "site-review-RnvRlUB-dJ3vHwO9n-xfoP9BLH4HA8cf-TrQPrKvbRE",
+      "scope": "The conclusion concerns Problem 4.7 alone. Problem 4.8 asks about primitivity of the whole geometry, and Section 6 item 7(i) adds background points to the hull.",
+      "source_statement": "Section 4.1, Problem 4.7 on page 20 asks when a subset of an affine convex geometry is shrinkable. The authors explicitly leave the geometric problem open on page 23."
+    },
+    "dependencies": "The frozen Lean input imports Mathlib for real modules, convex hull and finite sets. The source paper provides the resolution framework and the cited dossier supplies the specific geometric characterization.",
+    "domains": "Any finite point configuration in a real affine space can be translated into a real vector space and identified within its finite-dimensional affine span. The Lean base and fibers range over arbitrary finite convex geometries.",
+    "nonvacuity": "A finite collinear triple has a genuine minimal support for its midpoint. Suitable two-point subsets separately exhibit failure of the internal and external tests, and three affinely independent points admit a two-point fiber over a discrete base.",
+    "preparer": "site-publication-4f893cdaa07e70228a79ea2b15024a1094897af4",
+    "reviewer": "site-review-RnvRlUB-dJ3vHwO9n-xfoP9BLH4HA8cf-TrQPrKvbRE",
+    "source_sha256": "0469deabfff4273e36cbedbc96848fbc55e08d2320788920b06d6b192a37b563",
+    "target_digest": "5a875aa5f20a323fe7c922737f8cbd3ed4da0a70f1afdf209b60321b0f50d54b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Domenico Cantone",
+      "Jean-Paul Doignon",
+      "Alfio Giarlotta",
+      "Stephen Watson"
+    ],
+    "locator": "§4.1, Problem 4.7, p. 20. The authors explicitly leave it unsolved on p. 23.",
+    "path": "README.md",
+    "prior_credit": "Cantone, Doignon, Giarlotta and Watson give an abstract characterization in Theorem 3.11 and a proper-face test for its first condition in Proposition 4.9. The TrureTuring dossier gives the full geometric characterization by minimal convex supports in its Characterization and Proof sections.",
+    "revision": "4f893cdaa07e70228a79ea2b15024a1094897af4",
+    "sha256": "0469deabfff4273e36cbedbc96848fbc55e08d2320788920b06d6b192a37b563"
+  },
+  "source_digest": "0469deabfff4273e36cbedbc96848fbc55e08d2320788920b06d6b192a37b563",
+  "sources": {
+    "README.md": {
+      "sha256": "0469deabfff4273e36cbedbc96848fbc55e08d2320788920b06d6b192a37b563"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nuniverse u\n\ndef affineShrinkConvexGeometry {α : Type*} [DecidableEq α]\n    (ground : Finset α) (closed : Finset α → Prop) : Prop :=\n  closed ∅ ∧\n    (∀ A, closed A → A ⊆ ground) ∧\n    (∀ A B, closed A → closed B → closed (A ∩ B)) ∧\n    (∀ A, closed A → A ≠ ground →\n      ∃ x ∈ ground, x ∉ A ∧ closed (insert x A))\n\ndef affineShrinkFibre {E : Type*} (Z : Finset E) {n : ℕ}\n    (project : E → Fin n) (b : Fin n) : Finset E :=\n  Z.filter (fun z => project z = b)\n\ndef affineShrinkResolutionClosed {E : Type*} [DecidableEq E]\n    (Z A : Finset E) {n : ℕ} (project : E → Fin n)\n    (base : Finset (Fin n) → Prop) (fibres : Fin n → Finset E → Prop) : Prop :=\n  let projected := A.image project\n  base projected ∧\n    (∀ b ∈ projected, fibres b (A ∩ affineShrinkFibre Z project b)) ∧\n    (∀ b ∈ projected,\n      (∀ B, base B → projected.erase b ⊆ B → b ∈ B) →\n      affineShrinkFibre Z project b ⊆ A)\n\ndef affineShrinkable {E : Type*} [AddCommGroup E] [Module ℝ E] [DecidableEq E]\n    (Z S : Finset E) : Prop :=\n  1 < S.card ∧\n    ∃ (n : ℕ) (project : E → Fin n) (base : Finset (Fin n) → Prop)\n      (fibres : Fin n → Finset E → Prop),\n      1 < n ∧\n        affineShrinkConvexGeometry Finset.univ base ∧\n        (∀ b, (affineShrinkFibre Z project b).Nonempty) ∧\n        (∀ b, affineShrinkConvexGeometry (affineShrinkFibre Z project b) (fibres b)) ∧\n        (∃ b, affineShrinkFibre Z project b = S) ∧\n        (∀ A : Finset E, A ⊆ Z →\n          ((∀ z ∈ Z, z ∈ convexHull ℝ (A : Set E) → z ∈ A) ↔\n            affineShrinkResolutionClosed Z A project base fibres))\n\ndef affineShrinkMinimalSupport {E : Type*} [AddCommGroup E] [Module ℝ E] [DecidableEq E]\n    (Z : Finset E) (root : E) (support : Finset E) : Prop :=\n  root ∈ Z ∧ support ⊆ Z ∧ root ∉ support ∧\n    root ∈ convexHull ℝ (support : Set E) ∧\n    (∀ D : Finset E, D ⊆ support → D ≠ support → root ∉ convexHull ℝ (D : Set E))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (E : Type u) [AddCommGroup E] [Module ℝ E] [DecidableEq E]\n    (Z S : Finset E), Z.Nonempty → S ⊆ Z →\n    (affineShrinkable Z S ↔\n      1 < S.card ∧ S.card < Z.card ∧\n        (∀ r C, affineShrinkMinimalSupport Z r C → r ∈ S → C ⊆ S) ∧\n        (∀ r C, affineShrinkMinimalSupport Z r C → r ∉ S → (C ∩ S).Nonempty →\n          ∃ s : E, C ∩ S = {s} ∧\n            ∀ t ∈ S, r ∈ convexHull ℝ ((insert t (C.erase s) : Finset E) : Set E)))\n",
+    "state": "preparing",
+    "target_digest": "5a875aa5f20a323fe7c922737f8cbd3ed4da0a70f1afdf209b60321b0f50d54b"
+  },
+  "target_id": "proposition"
+}
