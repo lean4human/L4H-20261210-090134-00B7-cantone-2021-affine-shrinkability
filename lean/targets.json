@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-090134-00B7-cantone-2021-affine-shrinkability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $Z$ be a nonempty finite set of points in a real affine space, with convex geometry given by $\\operatorname{cl}_Z(A)=Z\\cap\\operatorname{conv}(A)$ for $A\\subseteq Z$. A subset $S\\subseteq Z$ is *shrinkable* if $|S|\\ge 2$ and it is a fiber of a resolution giving this geometry whose base has at least two points.\n\nProve that $S$ is shrinkable if and only if $1<|S|<|Z|$ and the following two conditions hold for every $r\\in Z$ and every inclusion-minimal $C\\subseteq Z\\setminus\\{r\\}$ with $r\\in\\operatorname{conv}(C)$.\n\n1. If $r\\in S$, then $C\\subseteq S$.\n2. If $r\\notin S$ and $C\\cap S\\ne\\varnothing$, then $C\\cap S=\\{s\\}$ for some $s$, and $r\\in\\operatorname{conv}\\bigl((C\\setminus\\{s\\})\\cup\\{t\\}\\bigr)$ for every $t\\in S$.",
+          "title": "Cantone–Doignon–Giarlotta–Watson Problem 4.7 on shrinkable subsets of affine convex geometries",
+          "value": "The characterization tests a proposed fiber directly from the minimal convex dependencies among the given points, without enumerating possible resolutions."
+        },
+        "zh": {
+          "statement": "设 $Z$ 是实仿射空间中的非空有限点集，其凸几何的闭包为 $\\operatorname{cl}_Z(A)=Z\\cap\\operatorname{conv}(A)$，其中 $A\\subseteq Z$。若 $|S|\\ge 2$，且在一个给出该凸几何、基集至少有两个点的分解中，$S\\subseteq Z$ 是其中一个纤维，则称 $S$ 可收缩。\n\n证明 $S$ 可收缩当且仅当 $1<|S|<|Z|$，且对每个 $r\\in Z$ 及每个使 $r\\in\\operatorname{conv}(C)$ 成立的包含极小集 $C\\subseteq Z\\setminus\\{r\\}$，均有以下两条。\n\n1. 若 $r\\in S$，则 $C\\subseteq S$。\n2. 若 $r\\notin S$ 且 $C\\cap S\\ne\\varnothing$，则存在 $s$ 使 $C\\cap S=\\{s\\}$，并且对每个 $t\\in S$ 都有 $r\\in\\operatorname{conv}\\bigl((C\\setminus\\{s\\})\\cup\\{t\\}\\bigr)$。",
+          "title": "Cantone、Doignon、Giarlotta 和 Watson 第 4.7 题：仿射凸几何的可收缩子集",
+          "value": "该刻画直接利用给定点之间的极小凸依赖来检验候选纤维，省去对可能分解的枚举。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Domenico Cantone",
+          "Jean-Paul Doignon",
+          "Alfio Giarlotta",
+          "Stephen Watson"
+        ],
+        "locator": "§4.1, Problem 4.7, p. 20. The authors explicitly leave it unsolved on p. 23.",
+        "path": "README.md",
+        "prior_credit": "Cantone, Doignon, Giarlotta and Watson give an abstract characterization in Theorem 3.11 and a proper-face test for its first condition in Proposition 4.9. The TrureTuring dossier gives the full geometric characterization by minimal convex supports in its Characterization and Proof sections.",
+        "revision": "4f893cdaa07e70228a79ea2b15024a1094897af4",
+        "sha256": "0469deabfff4273e36cbedbc96848fbc55e08d2320788920b06d6b192a37b563"
+      },
+      "state": "preparing",
+      "target_digest": "5a875aa5f20a323fe7c922737f8cbd3ed4da0a70f1afdf209b60321b0f50d54b"
+    }
+  }
 }
